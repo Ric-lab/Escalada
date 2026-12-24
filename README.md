@@ -1,18 +1,18 @@
 # Escalada
 
-Protótipo de fantasy game da Copa do Mundo Feminina 2027. Pasta independente do Bingo Plinko: tem `package.json` próprio e pode ser movida inteira para outro repositório.
+Protótipo de fantasy game da Copa do Mundo Feminina 2027. Monte um time, simule as sete rodadas e siga até a final.
 
 ```bash
-cd fantasy
 npm install
 npm run dev     # desenvolvimento
 npm test        # regras, dados e simulação
+npm run lint
 npm run build   # gera dist/, que roda em qualquer hospedagem estática
 ```
 
-## GitHub Pages
+## Publicação
 
-O Pages do repositório serve a pasta `docs/` da `master`. Para atualizar o jogo publicado, rode `npm run build:pages` (gera `docs/escalada/`), faça commit e leve para a `master`. Endereço: https://ric-lab.github.io/Bingo-Plinko-Lucky-Machine/escalada/
+Cada envio para a `main` roda lint e testes, gera o site e publica na branch `gh-pages`, que o GitHub Pages serve. Não edite a `gh-pages` à mão: ela é recriada a cada publicação.
 
 A página pede para não aparecer em buscadores (`noindex`), mas é pública para quem tiver o link.
 
