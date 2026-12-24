@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { nomeSelecao, pontos, porId } from '../dados.js'
 import { POSICOES, RODADAS, SCOUTS, idsDoTime, pontosDe, pontuarTime } from '../regras.js'
 import { copaDe, lugarNaLiga } from '../liga.js'
@@ -23,8 +23,8 @@ export default function Rodada({ estado, setEstado, ir, abrir, recomecar }) {
   const ate = feita ? FIM : minuto ?? -1
 
   // Todos os jogos correm no mesmo relógio, para a rodada caber em segundos.
-  const lances = useMemo(() => eventos.filter((e) => e.scout !== 'jogou' && (e.scout === 'gol' || ids.includes(e.jogadora)))
-    .sort((a, b) => a.minuto - b.minuto), [eventos, ids.join()]) // eslint-disable-line react-hooks/exhaustive-deps
+  const lances = eventos.filter((e) => e.scout !== 'jogou' && (e.scout === 'gol' || ids.includes(e.jogadora)))
+    .sort((a, b) => a.minuto - b.minuto)
 
   const encerrar = () => {
     const total = pontuarTime({ ids, capita: cap, porId, scouts })
